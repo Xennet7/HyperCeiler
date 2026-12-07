@@ -726,14 +726,18 @@
     <string name="system_ui_status_bar_battery_charging">隐藏充电指示器</string>
     <string name="system_ui_status_bar_battery_icon">隐藏电池图标</string>
     <string name="system_ui_status_bar_battery_style_title">电池自定义</string>
-    <string name="system_ui_statusbar_battery_detail">电池信息</string>
-    <string name="system_ui_statusbar_battery_detail_title">显示电池信息</string>
-    <string name="system_ui_statusbar_battery_detail_enable">显示电池信息</string>
+    <string name="system_ui_statusbar_battery_detail">硬件指示器</string>
+    <string name="system_ui_statusbar_battery_detail_title">硬件指示器</string>
+    <string name="system_ui_statusbar_battery_detail_enable">启用硬件指示器</string>
     <string name="system_ui_statusbar_battery_detail_content_title">显示内容</string>
     <string name="system_ui_statusbar_battery_detail_hide_unit_title">隐藏单位</string>
+    <string name="system_ui_statusbar_battery_detail_temp_source_title">温度来源</string>
+    <string name="system_ui_statusbar_battery_detail_custom_temp_path_title">自定义温度节点路径</string>
+    <string name="system_ui_statusbar_battery_detail_custom_temp_path_summary">读取温度的 sysfs 节点完整路径</string>
     <string name="system_ui_statusbar_battery_detail_at_right_title">右侧显示</string>
     <string name="system_ui_statusbar_battery_detail_temp_decimal_title">温度总显示成小数</string>
     <string name="system_ui_statusbar_battery_detail_positive_title">电流总显示正值</string>
+    <string name="system_ui_statusbar_battery_detail_watt_positive_title">功率总显示正值</string>
     <string name="system_ui_statusbar_battery_detail_fix_current_ratio_title">修复某些设备的电流值比例</string>
     <string name="system_ui_statusbar_battery_detail_single_row_title">单排显示</string>
     <string name="system_ui_statusbar_battery_detail_reverse_order_title">反序</string>
@@ -755,6 +759,11 @@
     <string name="array_hide_unit_all">全部隐藏</string>
     <string name="array_hide_unit_temp">仅隐藏温度单位</string>
     <string name="array_hide_unit_power_current">仅隐藏电流与功率单位</string>
+    <string name="array_temp_source_battery">电池温度</string>
+    <string name="array_temp_source_cpu">CPU 温度（最高核心）</string>
+    <string name="array_temp_source_gpu">GPU 温度</string>
+    <string name="array_temp_source_shell">机身表面温控壳温</string>
+    <string name="array_temp_source_custom">自定义节点</string>
     <string name="system_ui_status_bar_wifi_at_left">WIFI</string>
     <string name="system_ui_status_bar_mobile_network_at_left">移动网络</string>
     <string name="system_ui_status_bar_swap_wifi_and_mobile_network">交换 WIFI 与移动网络</string>
@@ -792,6 +801,8 @@
     <string name="system_ui_statusbar_clock_double_spacing_desc">仅在双排显示下生效</string>
     <string name="system_ui_disable_clock_synch">不同步状态栏时钟设置</string>
     <string name="system_ui_disable_clock_synch_desc">通知中心大时钟不再同步状态栏时钟格式</string>
+    <string name="system_ui_statusbar_clock_transition_anim">优化不同时钟内容切换动画</string>
+    <string name="system_ui_statusbar_clock_transition_anim_desc">实验性功能，可能带来大幅性能消耗或其他问题</string>
     <string name="system_ui_statusbar_clock_pad_show">Pad 相关</string>
     <string name="system_ui_statusbar_clock_pad_hide">隐藏状态栏日期时钟</string>
     <string name="system_ui_statusbar_clock_layout_p">状态栏日期时钟</string>
@@ -804,6 +815,8 @@
     <string name="system_ui_statusbar_clock_editor_b">通知中心大时钟格式</string>
     <string name="system_ui_statusbar_clock_editor_n">通知中心迷你时钟格式</string>
     <string name="system_ui_statusbar_clock_style_f">状态栏时钟排列</string>
+    <string name="system_ui_statusbar_clock_avoid_island">自动避让超级岛</string>
+    <string name="system_ui_statusbar_clock_avoid_island_desc">逐步回退内容，设置固定宽度后不生效</string>
     <string name="system_ui_status_bar_strong_toast_layout">布局</string>
     <string name="system_ui_status_bar_strong_toast_text">信息</string>
     <string name="system_ui_status_bar_strong_toast_test">调试</string>
@@ -847,6 +860,7 @@
     <string name="system_ui_control_center_notification_disable_transparent">禁用透明模式</string>
     <string name="system_ui_control_center_notification_disable_transparent_desc">禁止设置通知背景为非模糊或透明样式</string>
     <string name="system_ui_control_center_media_control_progress">媒体进度条样式</string>
+    <string name="system_ui_control_center_media_control_progress_color_from_media">跟随媒体取色</string>
     <string name="system_ui_control_center_media_control_progress_wavy">波浪</string>
     <string name="system_ui_control_center_media_control_progress_sleek">圆滑</string>
     <string name="system_ui_control_center_media_control_progress_thumb">媒体进度条按钮样式</string>
@@ -1425,6 +1439,8 @@
     <string name="miui_package_installer_disable_cloud_check">阻断云端配置下发</string>
     <string name="miui_package_installer_disable_cloud_check_desc">拦截应用安装时的云端配置请求并伪造空响应，可提升加载速度并绕过断网环境下的安装限制和弹窗</string>
     <string name="miui_package_installer_safe_model_tip">禁用安全守护提示</string>
+    <string name="miui_package_installer_hide_safe_review_tip">隐藏应用商店审核推广</string>
+    <string name="miui_package_installer_hide_safe_review_tip_desc">隐藏安装页面 \"该应用未经小米安全审核\" 的提醒</string>
     <string name="miui_package_installer_count_checking">禁用频繁安装应用检查</string>
     <string name="miui_package_installer_update_system_app">解除系统应用安装限制</string>
     <string name="miui_package_installer_update_system_app_desc">允许任何非系统渠道安装系统应用</string>
@@ -1440,6 +1456,8 @@
     <!--HTML Viewer-->
     <string name="html_viewer">HTML 查看器</string>
     <string name="html_viewer_disable_cloud_control">禁用云控</string>
+    <!--全局搜索-->
+    <string name="quicksearchbox">全局搜索</string>
     <!--智能助理-->
     <string name="personal_assistant">智能助理</string>
     <string name="personal_assistant_unlock_widget_count_limit">解除小部件数量限制</string>
@@ -1565,7 +1583,7 @@
     <string name="security_center_unlock_enhance_contours">解锁影像轮廓增强</string>
     <string name="security_center_unlock_s_resolution">解锁极清播放</string>
     <string name="security_center_remove_vb_temp_limit">移除画质提升温度限制</string>
-    <string name="security_center_remove_vb_temp_limit_summary">温度过高时不再自动禁用「极清播放」「画质提升」等功能，温度过高继续使用这些功能可能会导致设备严重过热，本软件不担责喵。</string>
+    <string name="security_center_remove_vb_temp_limit_summary">温度过高时不再自动禁用 \"极清播放\"、\"画质提升\" 等功能，温度过高继续使用这些功能可能会导致设备严重过热。</string>
     <string name="security_center_hide_sidebar">隐藏侧边栏</string>
     <string name="security_center_leave_open">保留侧滑展开</string>
     <string name="security_center_sidebar_show_suggest">禁止展示推荐应用</string>
@@ -1874,4 +1892,16 @@
     <string name="system_ui_status_bar_follow_summary">实验性功能：需重启 SystemUI 和系统进程后生效，可能影响系统稳定性。</string>
     <string name="system_ui_status_bar_boot_fuse_reset_title">重置状态栏开机熔断</string>
     <string name="system_ui_status_bar_boot_fuse_reset_summary">显式清除已熔断的开机保护。重置后需重启目标进程。</string>
+    <string name="carlink">CarWith</string>
+    <string name="carlink_experience_apps_category">体验应用</string>
+    <string name="carlink_experience_apps_enable">解锁自定义体验应用</string>
+    <string name="carlink_experience_apps_enable_desc">为已安装应用写入真实的 CarWith appMode。推荐使用模式 6；部分应用可能不支持嵌入显示，打开后可能出现黑屏。</string>
+    <string name="carlink_experience_apps_mode_6">体验应用 · appMode 6（推荐）</string>
+    <string name="carlink_experience_apps_mode_4">体验应用 · appMode 4</string>
+    <string name="carlink_experience_apps_mode_7">窗口投屏应用 · appMode 7</string>
+    <string name="carlink_experience_apps_empty">未选择应用</string>
+    <string name="carlink_experience_apps_count">已选择 %1$d 个应用</string>
+    <string name="carlink_map_category">地图</string>
+    <string name="carlink_prefer_phone_map">强制使用手机版地图</string>
+    <string name="carlink_prefer_phone_map_desc">从 CarWith 地图候选中隐藏已安装的车机版地图，优先使用高德地图、百度地图和腾讯地图的手机版。切换后需重启 CarWith。</string>
 </resources>

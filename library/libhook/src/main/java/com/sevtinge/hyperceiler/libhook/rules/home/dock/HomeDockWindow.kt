@@ -334,7 +334,7 @@ class HomeDockWindow : BaseHook() {
         },
         glassClient::record)
     private val nativeMotionReply = ThreadLocal<Int>()
-    private val recentsStatusBar = HomeRecentsStatusBarOS4(glassClient::record)
+    private val recentsStatusBar = HomeRecentsStatusBarOS4({ screenInteractive(fallback = false) }, glassClient::record)
     private val layoutEndpoint = HomeLayoutNativeEndpointOS4()
     private val layoutReply = ThreadLocal<HomeLayoutNativeEndpointOS4.Snapshot>()
     private val combinedReply = ThreadLocal<HomeLayoutNativeEndpointOS4.CombinedSnapshot>()
@@ -408,13 +408,13 @@ class HomeDockWindow : BaseHook() {
      * which keeps the worker running exactly as before instead of silently switching Dock
      * maintenance off.
      */
-    private fun screenInteractive(): Boolean = runCatching {
+    private fun screenInteractive(fallback: Boolean = true): Boolean = runCatching {
         val manager = powerManager ?: run {
             val context = service?.getObjectFieldAs<Context>("mContext")
             context?.getSystemService(PowerManager::class.java)?.also { powerManager = it }
         }
-        if (manager == null) true else manager.isInteractive
-    }.getOrDefault(true)
+        manager?.isInteractive ?: fallback
+    }.getOrDefault(fallback)
 
     /**
      * The panel can remain interactive for hours while another app covers the launcher. In that
@@ -599,7 +599,10 @@ class HomeDockWindow : BaseHook() {
                         }
                         val layout = code == HomeLayoutNativeEndpointOS4.TRANSACTION_CODE
                         val hyos = code == HomeLayoutNativeEndpointOS4.HYOS_TRANSACTION_CODE
-                        val combined = code == HomeLayoutNativeEndpointOS4.COMBINED_TRANSACTION_CODE
+                        val combined = code == HomeLayoutNativeEndpointOS4.COMBINED_TRANSACTION_CODE ||
+                            code == HomeLayoutNativeEndpointOS4.COMBINED_BACK_TRANSACTION_CODE ||
+                            code == HomeLayoutNativeEndpointOS4.COMBINED_SHORTCUT_TRANSACTION_CODE ||
+                            code == HomeLayoutNativeEndpointOS4.COMBINED_SHORTCUT_ACTIONS_TRANSACTION_CODE
                         if (!layout && !hyos && !combined && !DockNativeMotionEndpoint.handles(code)) return@createBeforeHook
                         val data = param.args[1] as Parcel
                         val position = data.dataPosition()
@@ -630,7 +633,11 @@ class HomeDockWindow : BaseHook() {
                     val code = param.args[0] as Int
                     val layout = code == HomeLayoutNativeEndpointOS4.TRANSACTION_CODE
                     val hyos = code == HomeLayoutNativeEndpointOS4.HYOS_TRANSACTION_CODE
-                    val combined = code == HomeLayoutNativeEndpointOS4.COMBINED_TRANSACTION_CODE
+                    val combinedBack = code == HomeLayoutNativeEndpointOS4.COMBINED_BACK_TRANSACTION_CODE
+                    val combinedShortcut = code == HomeLayoutNativeEndpointOS4.COMBINED_SHORTCUT_TRANSACTION_CODE
+                    val combinedShortcutActions = code == HomeLayoutNativeEndpointOS4.COMBINED_SHORTCUT_ACTIONS_TRANSACTION_CODE
+                    val combined = combinedBack || combinedShortcut || combinedShortcutActions ||
+                        code == HomeLayoutNativeEndpointOS4.COMBINED_TRANSACTION_CODE
                     val state = code == DockNativeMotionEndpoint.STATE_TRANSACTION_CODE
                     if (stopped
                         || (!layout && !hyos && !combined && !state && !DockNativeMotionEndpoint.handles(code))) {
@@ -641,7 +648,7 @@ class HomeDockWindow : BaseHook() {
                     if (combined) {
                         val result = combinedReply.get()
                         combinedReply.remove()
-                        HomeLayoutNativeEndpointOS4.writeCombinedReply(reply, result)
+                        HomeLayoutNativeEndpointOS4.writeCombinedReply(reply, result, combinedBack, combinedShortcut, combinedShortcutActions)
                     } else if (hyos) {
                         val flags = hyosReply.get() ?: -1
                         hyosReply.remove()
@@ -718,6 +725,8 @@ class HomeDockWindow : BaseHook() {
                         HomeLayoutNativeEndpointOS4.writeDockHorizontal(reply, result?.dockHorizontalDelta() ?: 0)
                         HomeLayoutNativeEndpointOS4.writeInfiniteScroll(reply, result?.infiniteScroll() ?: false)
                         HomeLayoutNativeEndpointOS4.writeRecentHeader(reply, result?.recent() ?: HomeLayoutNativeEndpointOS4.recentDefaults())
+                        HomeLayoutNativeEndpointOS4.writeShortcutMenu(reply, result?.policies() ?: 0L)
+                        HomeLayoutNativeEndpointOS4.writeShortcutActions(reply, result?.policies() ?: 0L)
                     } else {
                         val acknowledgment = nativeMotionReply.get() ?: DockNativeMotionEndpoint.ACK
                         nativeMotionReply.remove()

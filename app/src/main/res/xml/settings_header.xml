@@ -102,6 +102,13 @@
 
     <header
         android:icon="@drawable/ic_default"
+        android:id="@+id/quicksearchbox"
+        android:summary="com.android.quicksearchbox"
+        android:title="@string/quicksearchbox"
+        app:inflatedXml="@xml/quicksearchbox"/>
+
+    <header
+        android:icon="@drawable/ic_default"
         android:id="@+id/telecom"
         android:summary="com.android.server.telecom"
         android:title="@string/telecom"
@@ -190,6 +197,13 @@
         android:summary="com.miui.analytics"
         android:title="@string/analytics"
         app:inflatedXml="@xml/analytics"/>
+
+    <header
+        android:id="@+id/carlink"
+        android:fragment="com.sevtinge.hyperceiler.hooker.CarlinkFragment"
+        android:icon="@drawable/ic_default"
+        android:summary="com.miui.carlink"
+        android:title="@string/carlink" />
 
     <header
         android:fragment="com.sevtinge.hyperceiler.hooker.AodFragment"

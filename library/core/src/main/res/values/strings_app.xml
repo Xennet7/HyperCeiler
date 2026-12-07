@@ -714,14 +714,18 @@
     <string name="system_ui_status_bar_battery_style_font_size">Battery percentage font size</string>
     <string name="system_ui_status_bar_battery_style_font_mark_size">Battery percentage symbol font size</string>
     <string name="system_ui_status_bar_battery_style_vertical_offset">Up and down offset of battery percentage symbol</string>
-    <string name="system_ui_statusbar_battery_detail">Battery info</string>
-    <string name="system_ui_statusbar_battery_detail_title">Display battery info</string>
-    <string name="system_ui_statusbar_battery_detail_enable">Display battery info</string>
+    <string name="system_ui_statusbar_battery_detail">Hardware indicator</string>
+    <string name="system_ui_statusbar_battery_detail_title">Hardware indicator</string>
+    <string name="system_ui_statusbar_battery_detail_enable">Enable hardware indicator</string>
     <string name="system_ui_statusbar_battery_detail_content_title">Display content</string>
     <string name="system_ui_statusbar_battery_detail_hide_unit_title">Hide unit</string>
+    <string name="system_ui_statusbar_battery_detail_temp_source_title">Temperature source</string>
+    <string name="system_ui_statusbar_battery_detail_custom_temp_path_title">Custom temperature node path</string>
+    <string name="system_ui_statusbar_battery_detail_custom_temp_path_summary">Full path to the sysfs node for reading temperature</string>
     <string name="system_ui_statusbar_battery_detail_at_right_title">Display on the right</string>
     <string name="system_ui_statusbar_battery_detail_temp_decimal_title">Temperature is always displayed as a decimal</string>
     <string name="system_ui_statusbar_battery_detail_positive_title">Current value is always positive</string>
+    <string name="system_ui_statusbar_battery_detail_watt_positive_title">Wattage value is always positive</string>
     <string name="system_ui_statusbar_battery_detail_fix_current_ratio_title">Fix current value ratio on some devices</string>
     <string name="system_ui_statusbar_battery_detail_single_row_title">Display in single row</string>
     <string name="system_ui_statusbar_battery_detail_reverse_order_title">Reverse order</string>
@@ -743,6 +747,11 @@
     <string name="array_hide_unit_all">Hide all</string>
     <string name="array_hide_unit_temp">Hide temperature unit</string>
     <string name="array_hide_unit_power_current">Hide current and power unit</string>
+    <string name="array_temp_source_battery">Battery</string>
+    <string name="array_temp_source_cpu">CPU (Highest core)</string>
+    <string name="array_temp_source_gpu">GPU</string>
+    <string name="array_temp_source_shell">Device shell / Skin</string>
+    <string name="array_temp_source_custom">Custom node</string>
     <string name="system_ui_statusbar_iconmanage_wifi_title">Wi-Fi</string>
     <string name="system_ui_statusbar_iconmanage_bluetooth_title">Bluetooth</string>
     <string name="system_ui_statusbar_iconmanage_mobile_title">Mobile network</string>
@@ -834,6 +843,8 @@
     <string name="system_ui_statusbar_clock_editor_p">Status bar date clock format</string>
     <string name="system_ui_disable_clock_synch">Don\'t sync status bar clock settings</string>
     <string name="system_ui_disable_clock_synch_desc">The big Notification shade clock is no longer synchronized with the status bar clock format</string>
+    <string name="system_ui_statusbar_clock_transition_anim">Optimize clock content transition animation</string>
+    <string name="system_ui_statusbar_clock_transition_anim_desc">Experimental feature, may cause significant performance overhead or other issues</string>
     <string name="system_ui_statusbar_clock_show">Show</string>
     <string name="system_ui_statusbar_clock_layout_s">Status bar clock</string>
     <string name="system_ui_statusbar_clock_layout_b">Notification shade big clock</string>
@@ -842,6 +853,8 @@
     <string name="system_ui_statusbar_clock_editor_b">Notification shade big clock format</string>
     <string name="system_ui_statusbar_clock_editor_n">Notification shade mini clock format</string>
     <string name="system_ui_statusbar_clock_style_f">Status bar clock arrangement</string>
+    <string name="system_ui_statusbar_clock_avoid_island">Auto-avoid Super Island</string>
+    <string name="system_ui_statusbar_clock_avoid_island_desc">Progressively fall back displayed content; does not take effect when fixed width is set</string>
     <string name="system_ui_status_bar_strong_toast_layout">Layout</string>
     <string name="system_ui_status_bar_strong_toast_text">Information</string>
     <string name="system_ui_status_bar_strong_toast_test">Debug</string>
@@ -890,6 +903,7 @@
     <string name="system_ui_control_center_notification_disable_transparent">Disable transparent mode</string>
     <string name="system_ui_control_center_notification_disable_transparent_desc">Disable set notification background to transparent</string>
     <string name="system_ui_control_center_media_control_progress">Progress bar</string>
+    <string name="system_ui_control_center_media_control_progress_color_from_media">Use media color</string>
     <string name="system_ui_control_center_media_control_unlock_custom_actions">Remove custom action restrictions of some music app</string>
     <string name="system_ui_control_center_media_control_progress_wavy">Wavy</string>
     <string name="system_ui_control_center_media_control_progress_sleek">Sleek</string>
@@ -1478,6 +1492,8 @@
     <string name="miui_package_installer_disable_cloud_check">Block cloud config fetch</string>
     <string name="miui_package_installer_disable_cloud_check_desc">Intercepts cloud configuration requests during app installation and spoofs an empty response. This improves loading speed and bypasses offline installation restrictions</string>
     <string name="miui_package_installer_safe_model_tip">Disable the security guard prompt</string>
+    <string name="miui_package_installer_hide_safe_review_tip">Hide the Xiaomi security review reminder</string>
+    <string name="miui_package_installer_hide_safe_review_tip_desc">Hide the reminder that the app has not been reviewed by Xiaomi</string>
     <string name="miui_package_installer_count_checking">Disable frequently installed app check</string>
     <string name="miui_package_installer_update_system_app">Remove system app installation restrictions</string>
     <string name="miui_package_installer_update_system_app_desc">Allow any non-system channel to install system apps</string>
@@ -1493,6 +1509,8 @@
     <!--HTML Viewer-->
     <string name="html_viewer">HTML Viewer</string>
     <string name="html_viewer_disable_cloud_control">Disable Cloud control</string>
+    <!--Global Search-->
+    <string name="quicksearchbox">Global Search</string>
     <!--App vault-->
     <string name="personal_assistant">Personal assistant</string>
     <string name="personal_assistant_unlock_widget_count_limit">Unlock widgets count limit</string>
@@ -1618,7 +1636,7 @@
     <string name="security_center_unlock_enhance_contours">Unlock Enhanced contours</string>
     <string name="security_center_unlock_s_resolution">Unlock Super resolution</string>
     <string name="security_center_remove_vb_temp_limit">Remove image enhancement temperature limit</string>
-    <string name="security_center_remove_vb_temp_limit_summary">When the temperature is too high, features such as “Ultra HD Playback” and “Video Quality Enhancement” will no longer be automatically disabled. Continuing to use these features when the temperature is too high may cause the device to overheat severely. This software assumes no liability, meow.</string>
+    <string name="security_center_remove_vb_temp_limit_summary">When the temperature is too high, features such as “Ultra HD Playback” and “Video Quality Enhancement” will no longer be automatically disabled. Continuing to use these features when the temperature is too high may cause the device to overheat severely.</string>
     <string name="security_center_hide_sidebar">Hide sidebar</string>
     <string name="security_center_leave_open">Leave the slide unfolded</string>
     <string name="security_center_sidebar_show_suggest">Disable show suggest apps</string>
@@ -1918,4 +1936,16 @@
     <string name="system_ui_status_bar_follow_summary">Experimental: restart SystemUI and the system process to apply. May affect system stability.</string>
     <string name="system_ui_status_bar_boot_fuse_reset_title">Reset status-bar boot fuse</string>
     <string name="system_ui_status_bar_boot_fuse_reset_summary">Explicitly clear a tripped boot fuse. Restart the target process after resetting.</string>
+    <string name="carlink">CarWith</string>
+    <string name="carlink_experience_apps_category">Experience apps</string>
+    <string name="carlink_experience_apps_enable">Unlock custom experience apps</string>
+    <string name="carlink_experience_apps_enable_desc">Assign installed apps to a real CarWith appMode. Mode 6 is recommended; some apps may not support embedding and may show a black screen.</string>
+    <string name="carlink_experience_apps_mode_6">Experience apps · appMode 6 (recommended)</string>
+    <string name="carlink_experience_apps_mode_4">Experience apps · appMode 4</string>
+    <string name="carlink_experience_apps_mode_7">Window cast apps · appMode 7</string>
+    <string name="carlink_experience_apps_empty">No apps selected</string>
+    <string name="carlink_experience_apps_count">%1$d apps selected</string>
+    <string name="carlink_map_category">Maps</string>
+    <string name="carlink_prefer_phone_map">Force phone map versions</string>
+    <string name="carlink_prefer_phone_map_desc">Hide installed car map apps from CarWith. Phone versions of Amap, Baidu Maps, and Tencent Maps will be preferred. Restart CarWith after changing this setting.</string>
 </resources>

@@ -13,6 +13,7 @@ com.android.phone
 com.android.photopicker
 com.android.providers.downloads
 com.android.providers.downloads.ui
+com.android.quicksearchbox
 com.android.server.telecom
 com.android.settings
 com.android.soundrecorder
@@ -53,6 +54,7 @@ com.miui.securityadd
 com.miui.securitycenter
 com.miui.tsmclient
 com.miui.weather2
+com.miui.carlink
 com.xiaomi.aiasst.vision
 com.xiaomi.aicr
 com.xiaomi.barrage
